@@ -1,0 +1,69 @@
+{
+  "version": 2,
+  "groups": {
+    "characters": {
+      "name": "Personagens de combate",
+      "order": 20
+    },
+    "sharing": {
+      "name": "Compartilhamento",
+      "order": 30
+    },
+    "title": {
+      "name": "Identidade visual",
+      "order": 10
+    }
+  },
+  "bundles": {},
+  "assets": {
+    "assets/images/god-of-java-menu.png": {
+      "path": "/manus-storage/game/sha256/7fd288f89a9bb218aae89ef3d6c2ed838b493c9dfedc3b9b405b63c9412139ca.png",
+      "sha256": "sha256:7fd288f89a9bb218aae89ef3d6c2ed838b493c9dfedc3b9b405b63c9412139ca",
+      "size": 2123086,
+      "assetType": "image",
+      "groupId": "title"
+    },
+    "assets/models/dodoi-animated.glb": {
+      "path": "/manus-storage/game/sha256/fab4f458582e59eeed8c118e86e409f64993f6fb6d0c4dab2439d4cc468c572c.glb",
+      "sha256": "sha256:fab4f458582e59eeed8c118e86e409f64993f6fb6d0c4dab2439d4cc468c572c",
+      "size": 2050956,
+      "assetType": "model",
+      "groupId": "characters"
+    },
+    "assets/models/reaper-animated.glb": {
+      "path": "/manus-storage/game/sha256/3199fe5631cce62c00990a3b15d8e4f9241a822d44f236724936d9b88e60289b.glb",
+      "sha256": "sha256:3199fe5631cce62c00990a3b15d8e4f9241a822d44f236724936d9b88e60289b",
+      "size": 2132832,
+      "assetType": "model",
+      "groupId": "characters"
+    },
+    "assets/models/silvio-animated.glb": {
+      "path": "/manus-storage/game/sha256/86a969da4f1e89f3d996e90dd93d81712ba8fe4ffe39e99cb04f1629ebd5e8a8.glb",
+      "sha256": "sha256:86a969da4f1e89f3d996e90dd93d81712ba8fe4ffe39e99cb04f1629ebd5e8a8",
+      "size": 1828828,
+      "assetType": "model",
+      "groupId": "characters"
+    },
+    "assets/models/vibecoder-animated.glb": {
+      "path": "/manus-storage/game/sha256/7e65bf7f05e647647ab3ee1c9b3eaf09c70470177c1ddded721c799396e8fa65.glb",
+      "sha256": "sha256:7e65bf7f05e647647ab3ee1c9b3eaf09c70470177c1ddded721c799396e8fa65",
+      "size": 2001340,
+      "assetType": "model",
+      "groupId": "characters"
+    },
+    "assets/share/favicon.png": {
+      "path": "/manus-storage/game/sha256/252c24fe0f45f20ac429681a6aa7e2688344e0f8248ff8dbd5323d0184e902c4.png",
+      "sha256": "sha256:252c24fe0f45f20ac429681a6aa7e2688344e0f8248ff8dbd5323d0184e902c4",
+      "size": 27173,
+      "assetType": "image",
+      "groupId": "title"
+    },
+    "assets/share/god-of-java-og.png": {
+      "path": "/manus-storage/game/sha256/c298d9c122d215ebc384b9935bc61d7adb2c2bd8448bd238e179399eb8d2e137.png",
+      "sha256": "sha256:c298d9c122d215ebc384b9935bc61d7adb2c2bd8448bd238e179399eb8d2e137",
+      "size": 5639644,
+      "assetType": "image",
+      "groupId": "sharing"
+    }
+  }
+}

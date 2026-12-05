@@ -1,0 +1,14 @@
+node_modules/
+dist/
+shots/
+/.manus-webdev/preview-identity.json
+# Assets restored from assets.lock.json
+/assets/images/god-of-java-menu.png
+# Assets restored from assets.lock.json
+/assets/models/dodoi-animated.glb
+/assets/models/reaper-animated.glb
+/assets/models/silvio-animated.glb
+/assets/models/vibecoder-animated.glb
+/assets/share/favicon.png
+# Assets restored from assets.lock.json
+/assets/share/god-of-java-og.png
