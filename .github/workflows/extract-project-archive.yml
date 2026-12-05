@@ -1,0 +1,75 @@
+name: Extract project archive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "godjava.zip"
+      - ".github/workflows/extract-project-archive.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract project files
+        run: |
+          python - <<'PY'
+          from pathlib import PurePosixPath
+          from zipfile import ZipFile
+          from pathlib import Path
+
+          archive = Path("godjava.zip")
+          if not archive.is_file():
+              raise SystemExit("godjava.zip was not found")
+
+          excluded = {
+              ".manus-starter-init.json",
+              ".manus-webdev/preview-identity.json",
+          }
+
+          with ZipFile(archive) as z:
+              bad = []
+              names = set()
+              for item in z.infolist():
+                  name = item.filename
+                  path = PurePosixPath(name)
+                  if path.is_absolute() or ".." in path.parts or "\\" in name:
+                      bad.append(name)
+                  if name in names:
+                      bad.append(f"duplicate: {name}")
+                  names.add(name)
+              if bad:
+                  raise SystemExit("Unsafe or duplicate ZIP paths: " + ", ".join(bad))
+              damaged = z.testzip()
+              if damaged:
+                  raise SystemExit(f"Corrupt ZIP member: {damaged}")
+
+              for item in z.infolist():
+                  name = item.filename
+                  if name in excluded or any(name.startswith(p + "/") for p in excluded):
+                      continue
+                  if item.is_dir():
+                      Path(name).mkdir(parents=True, exist_ok=True)
+                      continue
+                  target = Path(name)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(item) as src, target.open("wb") as dst:
+                      dst.write(src.read())
+
+          archive.unlink()
+          PY
+
+      - name: Commit extracted project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Extract God of Java project files"
+          git push
